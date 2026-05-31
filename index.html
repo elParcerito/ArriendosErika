@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Erika Morales | Broker & Gestión Inmobiliaria Premium</title>
+    <meta name="description"
+        content="Arriendos residenciales de alto estándar verificados minuciosamente a través de video-recorridos reales en Santiago. Transparencia y agilidad legal.">
+    <meta name="keywords"
+        content="Erika Morales, Arriendos Santiago, Corredora de propiedades, Departamento Franklin, Arriendo Independencia, Inmobiliaria Premium">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Erika Morales | Broker & Gestión Inmobiliaria">
+    <meta property="og:description"
+        content="Encuentra tu próximo arriendo de forma ágil, transparente y con video-recorridos 100% reales.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="es_CL">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO PREMIUM --- */
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #b45309;
+            --accent-hover: #d97706;
+            --text: #334155;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --whatsapp: #22c55e;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        /* --- RESET Y CONFIGURACIÓN --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background-color: #fdfdfd;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-title);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: clamp(60px, 10vw, 110px) 0;
+        }
+
+        /* --- COMPONENTES --- */
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 42px);
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 12px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(180, 83, 9, 0.25);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #cbd5e1;
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #16a34a;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand .title {
+            font-size: 22px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .brand .subtitle {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: -2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO --- */
+        #hero {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: clamp(100px, 15vw, 160px) 0;
+        }
+
+        #hero h1 {
+            color: var(--white);
+            font-size: clamp(35px, 5vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 300;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* --- FILTROS --- */
+        .filter-section {
+            max-width: 1100px;
+            margin: -60px auto 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--md);
+            border: 1px solid #e2e8f0;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: var(--font-body);
+            color: var(--primary);
+            outline: none;
+            background-color: #f8fafc;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            border-color: var(--accent);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.1);
+        }
+
+        /* --- FEATURES --- */
+        #features {
+            background-color: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* --- PORTAFOLIO / TARJETAS --- */
+        #catalogo {
+            background-color: var(--bg-light);
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .property-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+
+        .property-media {
+            position: relative;
+            height: 250px;
+            background-color: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .property-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .property-card:hover .property-img {
+            transform: scale(1.05);
+        }
+
+        .badge-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #059669;
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-video {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: rgba(15, 23, 42, 0.85);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .property-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .property-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .property-location {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .property-specs {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 12px 0;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .property-price-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .property-price {
+            font-size: 26px;
+            color: var(--primary);
+            font-weight: 700;
+            font-family: var(--font-body);
+        }
+
+        .property-ggcc {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: right;
+        }
+
+        .tag-promo {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            align-self: flex-start;
+            border-left: 3px solid var(--accent);
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            font-size: 16px;
+            color: var(--text-light);
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+            display: none;
+        }
+
+        /* --- PROCESO PASOS --- */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 auto 20px auto;
+            border: 3px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* --- TIKTOK SECTION --- */
+        #tiktok-cta {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        #tiktok-cta h2 {
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        #tiktok-cta p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+        }
+
+        /* --- FAQ --- */
+        #faq {
+            background-color: var(--bg-light);
+        }
+
+        .faq-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: #cbd5e1;
+        }
+
+        .faq-trigger {
+            padding: 22px 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            color: var(--primary);
+        }
+
+        .faq-trigger::after {
+            content: '+';
+            font-size: 22px;
+            color: var(--accent);
+            font-weight: 400;
+            transition: transform 0.2s;
+        }
+
+        .faq-item.active .faq-trigger::after {
+            content: '−';
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #fafbfc;
+            padding: 0 30px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .faq-item.active .faq-content {
+            padding: 22px 30px;
+            max-height: 250px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .testimonial-profile {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- CONTACTO --- */
+        #contacto {
+            background-color: #0b1329;
+            color: var(--white);
+        }
+
+        #contacto h2 {
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .info-item strong {
+            color: var(--accent);
+            text-transform: uppercase;
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background-color: #111c44;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #1e295d;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid #1e295d;
+            background-color: #0b1329;
+            color: white;
+            font-size: 14px;
+            font-family: var(--font-body);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #64748b;
+        }
+
+        /* --- MODAL DETALLE PREMIUM (OPTIMIZADO PARA MÓVILES) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 2010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background-color: var(--accent);
+        }
+
+        /* Contenedor izquierdo: Video y Galería */
+        .modal-visuals {
+            background-color: #050b14;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+
+        .modal-video-container {
+            width: 100%;
+            flex-grow: 1;
+            min-height: 350px;
+            background-color: #000;
+        }
+
+        .modal-video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* 📸 NUEVA GALERÍA HORIZONTAL INTERNA */
+        .modal-gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 12px 15px;
+            background: #0f172a;
+            border-top: 1px solid #1e293b;
+            scrollbar-width: thin;
+            max-width: 100%; /* 🛑 EVITA QUE SE REVIENTE EL ANCHO DE LA PANTALLA */
+            box-sizing: border-box; /* 🛑 INCLUYE LOS MARGENES EN EL CÁLCULO */
+        }
+
+        .modal-gallery img {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .modal-gallery img:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        /* Contenedor derecho: Texto y ficha técnica */
+        .modal-info {
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .modal-info h2 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .modal-features {
+            margin: 20px 0;
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .modal-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .modal-requisitos {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-size: 13px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .modal-requisitos h4 {
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+        }
+
+        /* Clase auxiliar para congelar la web de fondo */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        /* --- BOTÓN WHATSAPP FLOTANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background-color: var(--whatsapp);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #16a34a;
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            fill: white;
+        }
+
+        /* --- RESPONSIVE PARA EL MODAL EN CELULARES --- */
+        @media (max-width: 992px) {
+            .modal-box {
+                grid-template-columns: 1fr;
+                max-height: 92vh;
+                overflow-y: auto;
+                overflow-x: hidden; /* 🔒 BLOQUEA POR COMPLETO EL DESLIZAMIENTO DE LADO O REBOTE */
+            }
+            
+            .modal-visuals {
+                height: auto;
+                max-height: none;
+            }
+
+            .modal-video-container {
+                min-height: 380px;
+                height: 380px;
+            }
+
+            .modal-info {
+                padding: 25px 20px;
+                max-height: none;
+                overflow-y: visible;
+            }
+
+            .modal-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="https://wa.me/56996849297" class="whatsapp-float" target="_blank"
+        aria-label="Contacto directo por WhatsApp">
+        <svg viewBox="0 0 448 512">
+            <path
+                d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+        </svg>
+    </a>
+
+    <header>
+        <div class="container">
+            <div class="brand">
+                <span class="title">Erika Morales</span>
+                <span class="subtitle">Boutique Real Estate</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#catalogo">Propiedades</a></li>
+                    <li><a href="#pasos">Proceso</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1>Gestión Inmobiliaria Basada en la Transparencia</h1>
+            <p>Arriendos residenciales de alto estándar verificados minuciosamente a través de video-recorridos.</p>
+        </div>
+    </section>
+
+    <div class="filter-section">
+        <div class="filter-box">
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label>Buscar por Palabra Clave</label>
+                    <input type="text" id="filter-search" placeholder="Ej: Franklin, Metro, Loft..."
+                        onkeyup="filtrarPropiedades()">
+                </div>
+                <div class="filter-group">
+                    <label>Comuna</label>
+                    <select id="filter-comuna" onchange="filtrarPropiedades()">
+                        <option value="todos">Todas las comunas</option>
+                        <option value="santiago centro">Santiago Centro</option>
+                        <option value="independencia">Independencia</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Presupuesto Máximo</label>
+                    <select id="filter-precio" onchange="filtrarPropiedades()">
+                        <option value="todos">Cualquier precio</option>
+                        <option value="260000">Hasta $260.000</option>
+                        <option value="350000">Hasta $350.000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Dormitorios</label>
+                    <select id="filter-dormitorios" onchange="filtrarPropiedades()">
+                        <option value="todos">Cualquier distribución</option>
+                        <option value="1">1 Dormitorio / Studio</option>
+                        <option value="2">2 Dormitorios</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">✨</span>
+                    <h3>Recorridos 100% Reales</h3>
+                    <p>Olvídate de las fotos engañosas. Cada propiedad cuenta con un video detallado para que conozcas
+                        tu próximo hogar tal y como es.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💼</span>
+                    <h3>Tramitación Ejecutiva</h3>
+                    <p>Modelos de postulación optimizados y comunicación directa con Erika para resolver aprobaciones de
+                        forma ágil.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚖️</span>
+                    <h3>Seguridad y Respaldo</h3>
+                    <p>Contratos redactados bajo estrictos estándares legales vigentes, protegiendo tanto tus derechos
+                        como tus garantías.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Portafolio de Arriendos</h2>
+                <p class="section-subtitle">Explore nuestras plazas residenciales disponibles. Acceda al material
+                    audiovisual exclusivo.</p>
+            </div>
+
+            <div class="property-grid" id="grid-propiedades">
+
+                <div class="property-card" data-comuna="santiago centro" data-precio="255000" data-dormitorios="1"
+                    data-keywords="studio moderno franklin santiago centro loft ambiente">
+                    <div class="property-media">
+                        <span class="badge-status">Disponible</span>
+                        <span class="badge-video">🎬 Video Recorrido Activo</span>
+                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80"
+                            alt="Studio Moderno - Franklin" class="property-img">
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">Studio Moderno - Franklin</h3>
+                        <p class="property-location">📍 Santiago Centro, Región Metropolitana</p>
+                        <div class="property-specs">
+                            <span>🛏️ 1 Amb.</span>
+                            <span>🚿 1 Baño</span>
+                            <span>📐 28 m² approx</span>
+                        </div>
+                        <div class="property-price-box">
+                            <span class="property-price">$255.000 <span
+                                    style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
+                            <span class="property-ggcc">GG.CC. Base:<br><strong>$40.000 approx.</strong></span>
+                        </div>
+                        <div class="tag-promo">🎉 Promoción: Comisión $0 los primeros 2 meses</div>
+                        <button class="btn btn-accent" onclick="openPropertyModal('franklin')">Ver Ficha Técnico &
+                            Video</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-comuna="independencia" data-precio="299000" data-dormitorios="2"
+                    data-keywords="departamento familiar independencia metro familiar conectividad">
+                    <div class="property-media">
+                        <span class="badge-status">Disponible</span>
+                        <span class="badge-video">🎬 Video Recorrido Activo</span>
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80"
+                            alt="Depto Familiar - Independencia" class="property-img">
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">Departamento Familiar - Independencia</h3>
+                        <p class="property-location">📍 Comuna de Independencia, Sector Residencial</p>
+                        <div class="property-specs">
+                            <span>🛏️ 2 Dorm.</span>
+                            <span>🚿 1 Baño</span>
+                            <span>📐 45 m² approx</span>
+                        </div>
+                        <div class="property-price-box">
+                            <span class="property-price">$299.000 <span
+                                    style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
+                            <span class="property-ggcc">GG.CC. Base:<br><strong>$55.000 approx.</strong></span>
+                        </div>
+                        <div class="tag-promo">🚇 Conectividad: A pasos de Red Metropolitana de Metro</div>
+                        <button class="btn btn-accent" onclick="openPropertyModal('independencia')">Ver Ficha Técnica &
+                            Video</button>
+                    </div>
+                </div>
+
+                <div class="property-card" data-comuna="estación central" data-precio="304000"
+                    data-dormitorios="1 Dormitorio"
+                    data-keywords="depto-metro-ecuador ecuador amengual estacion central depto moderno luminoso oferta comision cero estación central">
+                    <div class="property-media">
+                        <span class="badge-status">Disponible</span>
+                        <span class="badge-video">🎬 Video Recorrido Activo</span>
+                        <img src="img/depto-metro-ecuador.jpg" alt="Depto Urbano & Conectividad – Metro Ecuador"
+                            class="property-img">
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">Depto Urbano & Conectividad – Metro Ecuador</h3>
+                        <p class="property-location">📍 Comuna de Estación Central, Región Metropolitana</p>
+                        <div class="property-specs">
+                            <span>🛏️ 1 Dormitorio</span>
+                            <span>🚿 1 Baño</span>
+                            <span>📐 36 m² approx</span>
+                        </div>
+                        <div class="property-price-box">
+                            <span class="property-price">$304.000 <span
+                                    style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
+                            <span class="property-ggcc">GG.CC. Base:<br><strong>$70.000 fijo</strong></span>
+                        </div>
+                        <div class="tag-promo">🎉 SÚPER OFERTA: Paga solo $152.000 los primeros 2 meses + Sin Comisión
+                        </div>
+                        <button class="btn btn-accent" onclick="openPropertyModal('depto-metro-ecuador')">Ver Ficha
+                            Técnica & Video</button>
+                    </div>
+                </div>
+
+                <div class="no-results" id="no-results-msg">
+                    No se han encontrado propiedades que coincidan con los criterios de búsqueda especificados.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="pasos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">El Camino a tu Nuevo Hogar</h2>
+                <p class="section-subtitle">Un ecosistema diseñado para postular sin pérdidas de tiempo ni burocracia.
+                </p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Inspección Digital</h3>
+                    <p>Examine el video de la propiedad en nuestra ficha para validar espacios reales.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Checklist Documental</h3>
+                    <p>Reúna los requisitos financieros básicos requeridos para la postulación.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Visita Presencial</h3>
+                    <p>Coordine a través de WhatsApp la agenda para el reconocimiento directo.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Cierre y Legalización</h3>
+                    <p>Formalización transparente de contratos para la óptima entrega de llaves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tiktok-cta">
+        <div class="container">
+            <h2>Avances Exclusivos en Nuestras Plataformas</h2>
+            <p>Siga nuestro canal corporativo en TikTok para enterarse de los nuevos ingresos antes de que se publiquen
+                masivamente.</p>
+            <a href="https://www.tiktok.com/@ErikaMoralesArriendos" target="_blank" class="btn"
+                style="background-color: transparent; border: 2px solid var(--accent); color: var(--accent);">
+                Seguir en TikTok (@ErikaMoralesArriendos)
+            </a>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+            </div>
+            <div class="faq-wrapper">
+                <div class="faq-item">
+                    <div class="faq-trigger">¿Cuáles son los requisitos obligatorios para calificar al arriendo?</div>
+                    <div class="faq-content">El perfil estándar requiere: Cédula vigente, últimas 3 liquidaciones de
+                        sueldo, certificado de cotizaciones de AFP y reporte consolidado Dicom Platinum 360 actualizado.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-trigger">¿Se puede postular complementando rentas?</div>
+                    <div class="faq-content">Sí, para propiedades de tipología familiar se permite complementar rentas
+                        entre las personas que cohabitarán el inmueble, cumpliendo el resguardo documental.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>¿Busca un requerimiento especial?</h3>
+                    <p>Si posee dudas particulares sobre las coberturas o requiere asistencia, contáctenos de manera
+                        formal.</p>
+                    <div class="info-item"><strong>Línea Directa Corporativa</strong>+56 9 96849297</div>
+                    <div class="info-item"><strong>Horario Profesional</strong>Lunes a Viernes: 09:00 a 19:00 hrs.</div>
+                </div>
+                <div class="contact-form">
+                    <form id="formularioGeneral">
+                        <input type="text" id="formNombre" placeholder="Nombre Completo" required>
+                        <input type="email" id="formEmail" placeholder="Correo Electrónico de Contacto" required>
+                        <textarea id="formMensaje" placeholder="Detalle su requerimiento corporativo..." rows="4"
+                            required></textarea>
+                        <button type="submit" class="btn btn-accent">Enviar Solicitud a WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="propertyModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closePropertyModal()">&times;</button>
+            
+            <div class="modal-visuals">
+                <div class="modal-video-container">
+                    <iframe id="modalVideo" src="" allowfullscreen></iframe>
+                </div>
+                
+                <!-- 📸 Aquí se inyectan las miniaturas de las fotos extras -->
+                <div id="modalGallery" class="modal-gallery"></div>
+            </div>
+
+            <div class="modal-info">
+                <div>
+                    <h2 id="modalTitle">Cargando...</h2>
+                    <ul class="modal-features" id="modalFeatures">
+                        <!-- Se llena vía JS -->
+                    </ul>
+                    <div class="modal-requisitos">
+                        <h4>Protocolo de Postulación Premium</h4>
+                        <p>Para agendar una visita o avanzar con el arriendo, requerimos el envío previo de sus antecedentes financieros para evaluación de riesgo crediticio.</p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="modalWaBtn" class="btn btn-whatsapp">Postular y Agendar Visita</button>
+                    <button id="modalShareBtn" class="btn btn-outline" onclick="copyPropertyLink()">🔗 Compartir</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer
+        style="background-color: #060b18; color: #64748b; padding: 35px 20px; text-align: center; border-top: 1px solid #1e293b; font-size: 13px;">
+        <p>&copy; 2026 Erika Morales | Gestión Inmobiliaria Premium. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // BASE DE DATOS LOCAL DE PROPIEDADES
+        const propiedadesInfo = {
+            franklin: {
+                title: "Studio Moderno - Franklin",
+                price: "$255.000 / mes",
+                features: [
+                    "🏢 Ubicación estratégica en Santiago Centro, Sector Franklin",
+                    "🛏️ Configuración eficiente de un ambiente (Estilo Studio Loft)",
+                    "🚿 Un baño completamente equipado con terminaciones modernas",
+                    "📐 Superficie optimizada de 28 m²",
+                    "✨ Promoción exclusiva de comisión a costo $0 los primeros 2 meses"
+                ],
+                videoUrl: "https://www.tiktok.com/embed/7339794017684110598",
+                waMessage: "Estimada Erika Morales, me comunico tras revisar su plataforma web. Estoy interesado en evaluar antecedentes para el Studio en Franklin e iniciar proceso de visita."
+            },
+            independencia: {
+                title: "Departamento Familiar - Independencia",
+                price: "$299.000 / mes",
+                features: [
+                    "🏢 Ubicación privilegiada en sector consolidado de Independencia",
+                    "🛏️ Distribución espaciosa de 2 dormitorios independientes",
+                    "🚿 Un baño completo integrado",
+                    "📐 Superficie total aproximada de 45 m²",
+                    "🚇 Excelente conectividad con acceso directo a estaciones de Metro"
+                ],
+                videoUrl: "https://www.tiktok.com/embed/7338302322521951493",
+                waMessage: "Estimada Erika Morales, he revisado la ficha técnica del Departamento Familiar en Independencia. Solicito información sobre vigencia y agenda disponible para reconocimiento presencial."
+            },
+            "depto-metro-ecuador": {
+                title: "Depto Urbano & Conectividad – Metro Ecuador",
+                price: "$304.000 / mes",
+                images: [
+                    "img/depto-metro-ecuador.jpg", "img/depto-metro-ecuador-2.jpg", "img/depto-metro-ecuador-3.jpg"
+                ],
+                features: [
+                    "🚇 A pasos de la estación de Metro Ecuador (Línea 1)",
+                    "🌅 Balcón privado con excelente vista despejada",
+                    "🍳 Cocina equipada con encimera vitrocerámica, horno y campana",
+                    "🛏️ Dormitorio independiente con clóset empotrado de piso a techo",
+                    "📉 Gasto común fijo de $70.000 para planificar tu mes sin sorpresas"
+                ],
+                videoUrl: "https://www.tiktok.com/embed/7641246651893419282",
+                waMessage: "Estimada Erika Morales, me comunico tras revisar su plataforma web. Estoy interesado en evaluar antecedentes para el inmueble: Depto Urbano & Conectividad – Metro Ecuador."
+            }
+        };
+
+        let currentActivePropertyId = "";
+
+        // Motor de Búsqueda y Filtrado
+        function filtrarPropiedades() {
+            const queryText = document.getElementById('filter-search').value.toLowerCase().trim();
+            const comunaSel = document.getElementById('filter-comuna').value;
+            const precioSel = document.getElementById('filter-precio').value;
+            const dormSel = document.getElementById('filter-dormitorios').value;
+
+            const cards = document.querySelectorAll('.property-card');
+            let visibles = 0;
+
+            cards.forEach(card => {
+                const cardComuna = card.getAttribute('data-comuna');
+                const cardPrecio = parseInt(card.getAttribute('data-precio'));
+                const cardDorm = card.getAttribute('data-dormitorios');
+                const cardKeywords = card.getAttribute('data-keywords');
+
+                let cumpleTexto = (queryText === "" || cardKeywords.includes(queryText));
+                let cumpleComuna = (comunaSel === 'todos' || cardComuna === comunaSel);
+                let cumplePrecio = (precioSel === 'todos' || cardPrecio <= parseInt(precioSel));
+                let cumpleDorm = (dormSel === 'todos' || cardDorm === dormSel);
+
+                if (cumpleTexto && cumpleComuna && cumplePrecio && cumpleDorm) {
+                    card.style.display = 'flex';
+                    visibles++;
+                } else { card.style.display = 'none'; }
+            });
+
+            document.getElementById('no-results-msg').style.display = (visibles === 0) ? 'block' : 'none';
+        }
+
+        // Acciones del Modal
+        function openPropertyModal(id) {
+            const prop = propiedadesInfo[id];
+            if (!prop) return;
+
+            currentActivePropertyId = id;
+
+            // 1. Cargar título y video de TikTok
+            document.getElementById('modalTitle').innerText = prop.title;
+            document.getElementById('modalVideo').src = prop.videoUrl;
+
+            // 2. Limpiar y renderizar las características con sus emojis intactos
+            const featuresList = document.getElementById('modalFeatures');
+            featuresList.innerHTML = '';
+            prop.features.forEach(f => {
+                const li = document.createElement('li');
+                li.innerHTML = f;
+                featuresList.appendChild(li);
+            });
+
+            // 3. 📸 Cargar la galería con las fotos 2, 3, etc.
+            const galleryContainer = document.getElementById('modalGallery');
+            galleryContainer.innerHTML = ''; 
+
+            if (prop.images && prop.images.length > 0) {
+                prop.images.forEach(imgUrl => {
+                    const img = document.createElement('img');
+                    img.src = imgUrl;
+                    img.alt = prop.title;
+                    img.onclick = function () { window.open(imgUrl, '_blank'); };
+                    galleryContainer.appendChild(img);
+                });
+                galleryContainer.style.display = 'flex'; 
+            } else {
+                galleryContainer.style.display = 'none'; 
+            }
+
+            // 4. Configurar botón de WhatsApp
+            document.getElementById('modalWaBtn').onclick = function () {
+                window.open(`https://wa.me/56996849297?text=${encodeURIComponent(prop.waMessage)}`, '_blank');
+            };
+
+            // 5. Activar modal y congelar el fondo de la página
+            document.getElementById('propertyModal').classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').classList.remove('active');
+            document.getElementById('modalVideo').src = ''; // Apaga el video
+            document.body.classList.remove('modal-open'); // Libera el scroll trasero
+            currentActivePropertyId = "";
+        }
+
+        function copyPropertyLink() {
+            if (!currentActivePropertyId) return;
+            const pName = propiedadesInfo[currentActivePropertyId].title;
+            const currentUrl = window.location.href.split('#')[0];
+            const textToCopy = `¡Mira este arriendo que encontré en la web de Erika Morales!\n🏡 ${pName}\n🔗 Revísalo aquí: ${currentUrl}`;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const shareBtn = document.getElementById('modalShareBtn');
+                shareBtn.innerText = "✅ ¡Copiado!";
+                setTimeout(() => { shareBtn.innerText = "🔗 Compartir"; }, 2000);
+            });
+        }
+
+        window.onclick = function (event) { if (event.target == document.getElementById('propertyModal')) { closePropertyModal(); } }
+
+        // Acordeón FAQ
+        document.querySelectorAll('.faq-trigger').forEach(item => { item.addEventListener('click', () => item.parentElement.classList.toggle('active')); });
+
+        // Formulario General
+        document.getElementById('formularioGeneral').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const nombre = document.getElementById('formNombre').value;
+            const email = document.getElementById('formEmail').value;
+            const mensaje = document.getElementById('formMensaje').value;
+
+            const textoEstructurado = `🚨 *NUEVA CONSULTA DESDE LA WEB* 🚨\n\n👤 *Nombre:* ${nombre}
+📧 *Email:* ${email}\n\n💬 *Mensaje:*
+"${mensaje}"`;
+            window.open(`https://wa.me/56996849297?text=${encodeURIComponent(textoEstructurado)}`, '_blank');
+        });
+    </script>
+</body>
+
+</html>

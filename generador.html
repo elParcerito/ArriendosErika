@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador Autónomo | Erika Morales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #0f172a; --accent: #b45309; --bg: #f1f5f9; --white: #ffffff; --text: #334155; --success: #0284c7;
+            --text-light: #64748b; --font-title: 'Playfair Display', serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg); color: var(--text); padding: 30px 15px; }
+        
+        .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1400px; margin: 0 auto; }
+        .admin-container { background: var(--white); padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+        
+        h1 { font-family: var(--font-title); color: var(--primary); font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+        h2 { font-size: 18px; margin-bottom: 15px; color: var(--primary); }
+        
+        .form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+        label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--primary); letter-spacing: 0.5px; }
+        input, select, textarea { padding: 12px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: inherit; font-size: 14px; outline: none; background: #f8fafc; transition: all 0.2s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px rgba(180,83,9,0.1); }
+        
+        .btn { padding: 14px 20px; background: var(--primary); color: white; border: none; border-radius: 4px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; width: 100%; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn:hover { background: var(--accent); }
+        .btn-copy { background: var(--success); margin-top: 10px; }
+        .btn-copy:hover { background: #0369a1; }
+        
+        textarea.code-out { font-family: 'Courier New', Courier, monospace; font-size: 12px; background: #0f172a; color: #38bdf8; height: 280px; resize: none; padding: 15px; }
+        .alert-info { background: #fef3c7; border-left: 4px solid var(--accent); padding: 15px; border-radius: 4px; font-size: 13px; color: #92400e; margin-bottom: 20px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="workspace">
+        <div class="admin-container">
+            <h1>Generador de Propiedades</h1>
+            <div class="alert-info">
+                <strong>Instrucciones:</strong> Complete los datos de la nueva propiedad. Al presionar "Generar Código", el sistema estructurará de forma autónoma el bloque HTML para el catálogo y el objeto JavaScript para el modal técnico.
+            </div>
+            
+            <div class="form-group">
+                <label>ID Único (Sin espacios/acentos - Ej: depto-ecuador)</label>
+                <input type="text" id="propId" placeholder="ej: depto-alameda-loft" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Título Comercial de la Propiedad</label>
+                <input type="text" id="propTitle" placeholder="ej: Depto Urbano & Conectividad – Metro Ecuador" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Comuna</label>
+                <select id="propComuna">
+                    <option value="estación central">Estación Central</option>
+                    <option value="santiago centro">Santiago Centro</option>
+                    <option value="independencia">Independencia</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Precio Mensual (Solo números sin puntos)</label>
+                <input type="number" id="propPrice" placeholder="ej: 304000" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Gastos Comunes (Texto breve)</label>
+                <input type="text" id="propGgcc" placeholder="ej: $70.000 fijo o $55.000 approx." required>
+            </div>
+
+            <div class="form-group">
+                <label>Distribución / Dormitorios</label>
+                <select id="propDormitorios">
+                    <option value="1">1 Dormitorio / Studio</option>
+                    <option value="2">2 Dormitorios</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Baños</label>
+                <input type="text" id="propBanos" placeholder="ej: 1 Baño o 2 Baños" value="1 Baño">
+            </div>
+
+            <div class="form-group">
+                <label>Superficie (m² totales)</label>
+                <input type="text" id="propM2" placeholder="ej: 36 m² approx">
+            </div>
+
+            <div class="form-group">
+                <label>Etiqueta Promocional / Destacado</label>
+                <input type="text" id="propPromo" placeholder="ej: 🎉 SÚPER OFERTA: Paga la mitad los primeros 2 meses">
+            </div>
+
+            <div class="form-group">
+                <label>Imagen de Portada (Ruta local o URL de Unsplash)</label>
+                <input type="text" id="propCover" placeholder="ej: img/depto-metro-ecuador.jpg">
+            </div>
+
+            <div class="form-group">
+                <label>Imágenes Extra para Galería Interna (Separadas por coma)</label>
+                <input type="text" id="propGallery" placeholder="ej: img/foto1.jpg, img/foto2.jpg">
+            </div>
+
+            <div class="form-group">
+                <label>URL Embed de Video Recorrido (TikTok / YouTube)</label>
+                <input type="text" id="propVideo" placeholder="ej: https://www.tiktok.com/embed/7641246651893419282" required>
+            </div>
+
+            <div class="form-group">
+                <label>Características Destacadas (Una por línea - Incluye tus Emojis)</label>
+                <textarea id="propFeatures" rows="5" placeholder="🚇 A pasos de la estación de Metro Ecuador&#10;🌅 Balcón privado con excelente vista&#10;🍳 Cocina equipada con encimera vitrocerámica"></textarea>
+            </div>
+            
+            <button class="btn" onclick="buildCode()">⚡ Generar Código Estructurado</button>
+        </div>
+
+        <div class="admin-container" style="background: #1e293b; color: white;">
+            <h1 style="color: white; border-color: var(--accent);">Códigos Resultantes</h1>
+            
+            <div class="form-group">
+                <label style="color: #94a3b8;">1. Pegar dentro del Grid HTML (`&lt;div class="property-grid"&gt;`)</label>
+                <textarea id="htmlOut" class="code-out" readonly></textarea>
+                <button class="btn btn-copy" onclick="copyToClipboard('htmlOut')">Copiar Bloque HTML</button>
+            </div>
+            
+            <div class="form-group" style="margin-top: 30px;">
+                <label style="color: #94a3b8;">2. Pegar dentro del Objeto JavaScript (`const propiedadesInfo = { ... }`)</label>
+                <textarea id="jsOut" class="code-out" readonly></textarea>
+                <button class="btn btn-copy" onclick="copyToClipboard('jsOut')">Copiar Datos JavaScript</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function buildCode() {
+            const id = document.getElementById('propId').value.trim();
+            const title = document.getElementById('propTitle').value.trim();
+            const comuna = document.getElementById('propComuna').value;
+            const precio = document.getElementById('propPrice').value;
+            const ggcc = document.getElementById('propGgcc').value.trim();
+            const dormitorios = document.getElementById('propDormitorios').value;
+            const banos = document.getElementById('propBanos').value.trim();
+            const m2 = document.getElementById('propM2').value.trim();
+            const promoTag = document.getElementById('propPromo').value.trim();
+            const cover = document.getElementById('propCover').value.trim() || 'img/default.jpg';
+            const embedVideoUrl = document.getElementById('propVideo').value.trim();
+            
+            const galleryRaw = document.getElementById('propGallery').value.trim();
+            let fotosArray = [];
+            if(galleryRaw) {
+                fotosArray = galleryRaw.split(',').map(item => `"${item.trim()}"`);
+            }
+            
+            const featuresRaw = document.getElementById('propFeatures').value.split('\n').filter(line => line.trim() !== "");
+
+            // Formateo de precio a CLP simple
+            const precioFormateado = new Intl.NumberFormat('es-CL').format(precio);
+
+            // Armar palabras clave automáticas para el buscador
+            const keywords = `${id} ${title.toLowerCase()} ${comuna} ${dormitorios} dormitorio`;
+
+            // Construcción del fragmento HTML
+            const htmlSnippet = 
+`<div class="property-card" data-comuna="${comuna}" data-precio="${precio}" data-dormitorios="${dormitorios}" data-keywords="${keywords}">\n` +
+`    <div class="property-media">\n` +
+`        <span class="badge-status">Disponible</span>\n` +
+`        <span class="badge-video">🎬 Video Recorrido Activo</span>\n` +
+`        <img src="${cover}" alt="${title}" class="property-img">\n` +
+`    </div>\n` +
+`    <div class="property-content">\n` +
+`        <h3 class="property-title">${title}</h3>\n` +
+`        <p class="property-location">📍 Comuna de ${comuna.charAt(0).toUpperCase() + comuna.slice(1)}, Región Metropolitana</p>\n` +
+`        <div class="property-specs">\n` +
+`            <span>🛏️ ${dormitorios} ${dormitorios === '1' ? 'Dorm. / Studio' : 'Dorm.'}</span>\n` +
+`            <span>🚿 ${banos}</span>\n` +
+`            <span>📐 ${m2}</span>\n` +
+`        </div>\n` +
+`        <div class="property-price-box">\n` +
+`            <span class="property-price">$${precioFormateado} <span style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>\n` +
+`            <span class="property-ggcc">GG.CC. Base:<br><strong>${ggcc}</strong></span>\n` +
+`        </div>\n` +
+`        <div class="tag-promo">${promoTag}</div>\n` +
+`        <button class="btn btn-accent" onclick="openPropertyModal('${id}')">Ver Ficha Técnica & Video</button>\n` +
+`    </div>\n` +
+`</div>`;
+
+            // Construcción del fragmento JavaScript
+            const featuresJs = featuresRaw.map(f => `                "${f.replace(/"/g, '\\"')}"`).join(',\n');
+            const jsSnippet = 
+`        "${id}": {\n` +
+`            title: "${title}",\n` +
+`            price: "$${precioFormateado} / mes",\n` +
+`            images: [\n                ${fotosArray.join(', ')}\n            ],\n` +
+`            features: [\n${featuresJs}\n            ],\n` +
+`            videoUrl: "${embedVideoUrl}",\n` +
+`            waMessage: "Estimada Erika Morales, me comunico tras revisar su plataforma web. Estoy interesado en evaluar antecedentes para el inmueble: ${title}."\n` +
+`        },`;
+
+            document.getElementById('htmlOut').value = htmlSnippet;
+            document.getElementById('jsOut').value = jsSnippet;
+        }
+
+        function copyToClipboard(id) {
+            const copyText = document.getElementById(id);
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                alert("¡Código copiado al portapapeles con éxito!");
+            });
+        }
+    </script>
+</body>
+</html>
