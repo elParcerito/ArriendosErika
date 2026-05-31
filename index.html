@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
     <title>Erika Morales | Broker & Gestión Inmobiliaria Premium</title>
     <meta name="description"
@@ -21,7 +21,7 @@
     <meta property="og:locale" content="es_CL">
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&swap"
         rel="stylesheet">
 
     <style>
@@ -42,11 +42,18 @@
             --font-body: 'Montserrat', sans-serif;
         }
 
-        /* --- RESET Y CONFIGURACIÓN --- */
+        /* --- RESET Y CONFIGURACIÓN ANTI-DESBORDE CRÍTICA --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden; /* 🛡️ BLOQUEA POR COMPLETO EL MOVIMIENTO HACIA LOS LADOS */
+            position: relative;
         }
 
         body {
@@ -57,10 +64,7 @@
             scroll-behavior: smooth;
         }
 
-        h1,
-        h2,
-        h3,
-        h4 {
+        h1, h2, h3, h4 {
             font-family: var(--font-title);
             color: var(--primary);
             font-weight: 700;
@@ -74,22 +78,26 @@
         .container {
             max-width: 1240px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 20px;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         section {
-            padding: clamp(60px, 10vw, 110px) 0;
+            padding: clamp(50px, 8vw, 90px) 0;
+            width: 100%;
+            overflow-x: hidden; /* Seguridad extra por sección */
         }
 
         /* --- COMPONENTES --- */
         .section-header {
             text-align: center;
             max-width: 650px;
-            margin: 0 auto 50px auto;
+            margin: 0 auto 40px auto;
         }
 
         .section-title {
-            font-size: clamp(30px, 4vw, 42px);
+            font-size: clamp(26px, 4vw, 38px);
             margin-bottom: 12px;
             position: relative;
             display: inline-block;
@@ -106,7 +114,7 @@
         }
 
         .section-subtitle {
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-light);
             font-weight: 400;
         }
@@ -116,16 +124,17 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 14px 30px;
+            padding: 14px 24px;
             background-color: var(--primary);
             color: var(--white);
             border-radius: 4px;
             font-size: 14px;
             font-weight: 600;
             letter-spacing: 0.5px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
             cursor: pointer;
             border: none;
+            max-width: 100%;
         }
 
         .btn:hover {
@@ -134,14 +143,9 @@
             box-shadow: 0 6px 20px rgba(180, 83, 9, 0.25);
         }
 
-        .btn-accent {
-            background-color: var(--accent);
-        }
-
-        .btn-accent:hover {
-            background-color: var(--accent-hover);
-        }
-
+        .btn-accent { background-color: var(--accent); }
+        .btn-accent:hover { background-color: var(--accent-hover); }
+        
         .btn-outline {
             background-color: transparent;
             border: 1px solid #cbd5e1;
@@ -156,10 +160,7 @@
             box-shadow: none;
         }
 
-        .btn-whatsapp {
-            background-color: var(--whatsapp);
-        }
-
+        .btn-whatsapp { background-color: var(--whatsapp); }
         .btn-whatsapp:hover {
             background-color: #16a34a;
             box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
@@ -174,6 +175,7 @@
             z-index: 1000;
             border-bottom: 1px solid #e2e8f0;
             padding: 15px 0;
+            width: 100%;
         }
 
         header .container {
@@ -188,14 +190,14 @@
         }
 
         .brand .title {
-            font-size: 22px;
+            font-size: 20px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             font-weight: 700;
         }
 
         .brand .subtitle {
-            font-size: 10px;
+            font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--accent);
@@ -205,13 +207,13 @@
 
         nav ul {
             display: flex;
-            gap: 32px;
+            gap: 24px;
             list-style: none;
             align-items: center;
         }
 
         nav a {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -219,9 +221,7 @@
             transition: color 0.2s;
         }
 
-        nav a:hover {
-            color: var(--accent);
-        }
+        nav a:hover { color: var(--accent); }
 
         /* --- HERO --- */
         #hero {
@@ -230,55 +230,57 @@
             background-position: center;
             color: var(--white);
             text-align: center;
-            padding: clamp(100px, 15vw, 160px) 0;
+            padding: clamp(80px, 12vw, 140px) 0;
         }
 
         #hero h1 {
             color: var(--white);
-            font-size: clamp(35px, 5vw, 58px);
+            font-size: clamp(30px, 5vw, 52px);
             line-height: 1.2;
             margin-bottom: 20px;
             max-width: 900px;
             margin-left: auto;
             margin-right: auto;
+            padding: 0 10px;
         }
 
         #hero p {
-            font-size: clamp(16px, 2vw, 20px);
+            font-size: clamp(15px, 2vw, 18px);
             font-weight: 300;
             color: #cbd5e1;
             max-width: 700px;
-            margin: 0 auto 40px auto;
+            margin: 0 auto 35px auto;
+            padding: 0 10px;
         }
 
         /* --- FILTROS --- */
         .filter-section {
             max-width: 1100px;
-            margin: -60px auto 0 auto;
-            padding: 0 24px;
+            margin: -40px auto 0 auto;
+            padding: 0 20px;
             position: relative;
             z-index: 10;
+            box-sizing: border-box;
         }
 
         .filter-box {
             background: var(--white);
-            padding: 30px;
+            padding: 25px;
             border-radius: 8px;
-            box-shadow: var(--md);
+            box-shadow: var(--shadow-md);
             border: 1px solid #e2e8f0;
         }
 
         .filter-grid {
             display: grid;
             grid-template-columns: 1.5fr repeat(3, 1fr);
-            gap: 20px;
-            align-items: flex-end;
+            gap: 15px;
         }
 
         .filter-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
 
         .filter-group label {
@@ -291,7 +293,7 @@
 
         .filter-group input,
         .filter-group select {
-            padding: 14px;
+            padding: 12px;
             border: 1px solid #cbd5e1;
             border-radius: 4px;
             font-size: 14px;
@@ -301,60 +303,26 @@
             background-color: #f8fafc;
             transition: all 0.2s;
             width: 100%;
+            box-sizing: border-box;
         }
 
-        .filter-group input:focus,
-        .filter-group select:focus {
-            border-color: var(--accent);
-            background-color: var(--white);
-            box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.1);
-        }
-
-        /* --- FEATURES --- */
-        #features {
-            background-color: var(--white);
-            border-bottom: 1px solid #e2e8f0;
-        }
-
+        /* --- CONFIGURACIÓN DE GRILLAS RESPONSIVAS SEGUIDAS --- */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        .feature-card {
-            padding: 20px;
-            text-align: left;
-        }
+        .feature-card { padding: 15px; text-align: left; }
+        .feature-icon { font-size: 26px; color: var(--accent); margin-bottom: 12px; }
+        .feature-card h3 { font-size: 18px; margin-bottom: 8px; font-family: var(--font-body); font-weight: 600; }
+        .feature-card p { font-size: 14px; color: var(--text-light); }
 
-        .feature-icon {
-            font-size: 28px;
-            color: var(--accent);
-            margin-bottom: 15px;
-            display: inline-block;
-        }
-
-        .feature-card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            font-family: var(--font-body);
-            font-weight: 600;
-        }
-
-        .feature-card p {
-            font-size: 14px;
-            color: var(--text-light);
-        }
-
-        /* --- PORTAFOLIO / TARJETAS --- */
-        #catalogo {
-            background-color: var(--bg-light);
-        }
-
+        #catalogo { background-color: var(--bg-light); }
         .property-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 35px;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
         }
 
         .property-card {
@@ -365,355 +333,99 @@
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
         }
 
         .property-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-5px);
             box-shadow: var(--shadow-md);
-            border-color: #cbd5e1;
         }
 
-        .property-media {
-            position: relative;
-            height: 250px;
-            background-color: #e2e8f0;
-            overflow: hidden;
-        }
+        .property-media { position: relative; height: 230px; overflow: hidden; background-color: #e2e8f0; }
+        .property-img { width: 100%; height: 100%; object-fit: cover; }
+        .badge-status { position: absolute; top: 12px; right: 12px; background-color: #059669; color: var(--white); padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .badge-video { position: absolute; bottom: 12px; left: 12px; background-color: rgba(15, 23, 42, 0.85); color: var(--white); padding: 5px 10px; border-radius: 4px; font-size: 11px; backdrop-filter: blur(4px); }
 
-        .property-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .property-card:hover .property-img {
-            transform: scale(1.05);
-        }
-
-        .badge-status {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background-color: #059669;
-            color: var(--white);
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .badge-video {
-            position: absolute;
-            bottom: 15px;
-            left: 15px;
-            background-color: rgba(15, 23, 42, 0.85);
-            color: var(--white);
-            padding: 6px 12px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            backdrop-filter: blur(4px);
-        }
-
-        .property-content {
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .property-title {
-            font-size: 22px;
-            margin-bottom: 10px;
-            font-weight: 700;
-            line-height: 1.3;
-        }
-
-        .property-location {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 500;
-        }
-
-        .property-specs {
-            display: flex;
-            gap: 20px;
-            border-top: 1px solid #f1f5f9;
-            border-bottom: 1px solid #f1f5f9;
-            padding: 12px 0;
-            margin-bottom: 20px;
-            font-size: 13px;
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .property-price-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-
-        .property-price {
-            font-size: 26px;
-            color: var(--primary);
-            font-weight: 700;
-            font-family: var(--font-body);
-        }
-
-        .property-ggcc {
-            font-size: 12px;
-            color: var(--text-light);
-            text-align: right;
-        }
-
+        .property-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .property-title { font-size: 20px; margin-bottom: 8px; font-weight: 700; line-height: 1.3; }
+        .property-location { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+        .property-specs { display: flex; gap: 15px; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; padding: 10px 0; margin-bottom: 15px; font-size: 13px; font-weight: 500; }
+        .property-price-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .property-price { font-size: 24px; color: var(--primary); font-weight: 700; }
+        .property-ggcc { font-size: 12px; color: var(--text-light); text-align: right; }
+        
         .tag-promo {
-            background-color: #fef3c7;
-            color: #92400e;
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            align-self: flex-start;
-            border-left: 3px solid var(--accent);
+            background-color: #fef3c7; color: #92400e; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-bottom: 18px; align-self: flex-start; border-left: 3px solid var(--accent);
         }
 
-        .no-results {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 60px;
-            font-size: 16px;
-            color: var(--text-light);
-            background: var(--white);
-            border-radius: 8px;
-            border: 1px dashed #cbd5e1;
-            display: none;
-        }
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 50px; font-size: 15px; color: var(--text-light); display: none; }
 
         /* --- PROCESO PASOS --- */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 40px;
-        }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        .step-card { text-align: center; }
+        .step-number { width: 50px; height: 50px; background-color: var(--primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; margin: 0 auto 15px auto; }
+        .step-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+        .step-card p { font-size: 14px; color: var(--text-light); }
 
-        .step-card {
-            text-align: center;
-            padding: 10px;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background-color: var(--primary);
-            color: var(--white);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 700;
-            margin: 0 auto 20px auto;
-            border: 3px solid #e2e8f0;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .step-card h3 {
-            font-size: 18px;
-            font-family: var(--font-body);
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .step-card p {
-            font-size: 14px;
-            color: var(--text-light);
-        }
-
-        /* --- TIKTOK SECTION --- */
-        #tiktok-cta {
-            background-color: var(--primary);
-            color: var(--white);
-            text-align: center;
-            border-bottom: 4px solid var(--accent);
-        }
-
-        #tiktok-cta h2 {
-            color: var(--white);
-            margin-bottom: 15px;
-        }
-
-        #tiktok-cta p {
-            color: #94a3b8;
-            max-width: 600px;
-            margin: 0 auto 35px auto;
-        }
+        /* --- TIKTOK CTA --- */
+        #tiktok-cta { background-color: var(--primary); color: var(--white); text-align: center; border-bottom: 4px solid var(--accent); }
+        #tiktok-cta h2 { color: var(--white); margin-bottom: 12px; }
+        #tiktok-cta p { color: #94a3b8; max-width: 600px; margin: 0 auto 30px auto; }
 
         /* --- FAQ --- */
-        #faq {
-            background-color: var(--bg-light);
-        }
+        #faq { background-color: var(--bg-light); }
+        .faq-wrapper { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background-color: var(--white); border-radius: 6px; border: 1px solid #e2e8f0; overflow: hidden; }
+        .faq-trigger { padding: 18px 25px; font-weight: 600; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--primary); }
+        .faq-trigger::after { content: '+'; color: var(--accent); font-size: 20px; }
+        .faq-item.active .faq-trigger::after { content: '−'; }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background-color: #fafbfc; padding: 0 25px; font-size: 14px; color: #475569; }
+        .faq-item.active .faq-content { padding: 18px 25px; max-height: 200px; border-top: 1px solid #f1f5f9; }
 
-        .faq-wrapper {
-            max-width: 850px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .faq-item {
-            background-color: var(--white);
-            border-radius: 6px;
-            border: 1px solid #e2e8f0;
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-            transition: border-color 0.2s;
-        }
-
-        .faq-item:hover {
-            border-color: #cbd5e1;
-        }
-
-        .faq-trigger {
-            padding: 22px 30px;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            user-select: none;
-            color: var(--primary);
-        }
-
-        .faq-trigger::after {
-            content: '+';
-            font-size: 22px;
-            color: var(--accent);
-            font-weight: 400;
-            transition: transform 0.2s;
-        }
-
-        .faq-item.active .faq-trigger::after {
-            content: '−';
-        }
-
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            background-color: #fafbfc;
-            padding: 0 30px;
-            font-size: 14px;
-            color: #475569;
-        }
-
-        .faq-item.active .faq-content {
-            padding: 22px 30px;
-            max-height: 250px;
-            border-top: 1px solid #f1f5f9;
-        }
-
-        /* --- TESTIMONIOS --- */
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 35px;
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid #e2e8f0;
-        }
-
-        .testimonial-quote {
-            font-style: italic;
-            font-size: 14px;
-            color: var(--text);
-            margin-bottom: 25px;
-            position: relative;
-        }
-
-        .testimonial-profile {
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* --- CONTACTO --- */
+        /* --- 📌 SECCIÓN CONTACTO TOTALMENTE CORREGIDA (EVITA DESBORDES) --- */
         #contacto {
             background-color: #0b1329;
             color: var(--white);
+            width: 100%;
+            box-sizing: border-box;
         }
 
-        #contacto h2 {
-            color: var(--white);
-        }
+        #contacto h2 { color: var(--white); }
 
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
-            gap: 60px;
+            gap: 40px;
             align-items: center;
+            width: 100%;
+            box-sizing: border-box;
         }
 
-        .contact-info h3 {
-            color: var(--white);
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
+        .contact-info h3 { color: var(--white); font-size: 22px; margin-bottom: 12px; }
+        .contact-info p { color: #94a3b8; margin-bottom: 25px; font-size: 14px; }
+        .info-item { margin-bottom: 18px; font-size: 14px; }
+        .info-item strong { color: var(--accent); text-transform: uppercase; display: block; font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
 
-        .contact-info p {
-            color: #94a3b8;
-            margin-bottom: 30px;
-            font-size: 15px;
-        }
-
-        .info-item {
-            margin-bottom: 20px;
-            font-size: 15px;
-        }
-
-        .info-item strong {
-            color: var(--accent);
-            text-transform: uppercase;
-            display: block;
-            font-size: 11px;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
+        .contact-form {
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .contact-form form {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 15px;
             background-color: #111c44;
-            padding: 40px;
+            padding: 30px;
             border-radius: 8px;
             border: 1px solid #1e295d;
+            width: 100%;
+            box-sizing: border-box; /* 🚨 Clave para no estirarse fuera del contenedor */
         }
 
         .contact-form input,
         .contact-form textarea {
-            padding: 16px;
+            padding: 14px;
             border-radius: 4px;
             border: 1px solid #1e295d;
             background-color: #0b1329;
@@ -721,27 +433,22 @@
             font-size: 14px;
             font-family: var(--font-body);
             outline: none;
-            transition: border-color 0.2s;
+            width: 100%;
+            box-sizing: border-box; /* 🚨 Clave para no desbordar en celulares */
         }
 
         .contact-form input:focus,
-        .contact-form textarea:focus {
-            border-color: var(--accent);
-        }
+        .contact-form textarea:focus { border-color: var(--accent); }
+        .contact-form input::placeholder, .contact-form textarea::placeholder { color: #64748b; }
 
-        .contact-form input::placeholder,
-        .contact-form textarea::placeholder {
-            color: #64748b;
-        }
-
-        /* --- MODAL DETALLE PREMIUM (OPTIMIZADO PARA MÓVILES) --- */
+        /* --- MODAL DETALLE PREMIUM (SÚPER PANTALLA COMPLETA HERMÉTICA) --- */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(15, 23, 42, 0.85);
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 23, 42, 0.95);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -749,25 +456,21 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
-            padding: 15px;
         }
 
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
         .modal-box {
             background-color: var(--white);
             width: 100%;
             max-width: 1000px;
-            max-height: 90vh;
+            max-height: 85vh;
             border-radius: 12px;
             overflow: hidden;
             position: relative;
             display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            grid-template-columns: 1.1fr 1fr;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
         }
 
         .modal-close {
@@ -780,210 +483,85 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            font-size: 24px;
+            font-size: 22px;
             cursor: pointer;
             z-index: 2010;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background 0.2s;
         }
 
-        .modal-close:hover {
-            background-color: var(--accent);
-        }
+        .modal-visuals { background-color: #000; display: flex; flex-direction: column; justify-content: center; }
+        .modal-video-container { width: 100%; aspect-ratio: 9 / 16; max-height: 60vh; background-color: #000; margin: 0 auto; }
+        .modal-video-container iframe { width: 100%; height: 100%; border: none; display: block; }
 
-        /* Contenedor izquierdo: Video y Galería */
-        .modal-visuals {
-            background-color: #050b14;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            max-height: 90vh;
-            overflow: hidden;
-        }
-
-        .modal-video-container {
-            width: 100%;
-            flex-grow: 1;
-            min-height: 350px;
-            background-color: #000;
-        }
-
-        .modal-video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-
-        /* 📸 NUEVA GALERÍA HORIZONTAL INTERNA */
         .modal-gallery {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 12px 15px;
-            background: #0f172a;
-            border-top: 1px solid #1e293b;
-            scrollbar-width: thin;
-            max-width: 100%; /* 🛑 EVITA QUE SE REVIENTE EL ANCHO DE LA PANTALLA */
-            box-sizing: border-box; /* 🛑 INCLUYE LOS MARGENES EN EL CÁLCULO */
+            display: flex; gap: 10px; overflow-x: auto; padding: 12px; background: #0f172a; border-top: 1px solid #1e293b; max-width: 100%; box-sizing: border-box;
         }
 
-        .modal-gallery img {
-            width: 100px;
-            height: 70px;
-            object-fit: cover;
-            border-radius: 6px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-
-        .modal-gallery img:hover {
-            border-color: var(--accent);
-            transform: scale(1.02);
-        }
-
-        /* Contenedor derecho: Texto y ficha técnica */
-        .modal-info {
-            padding: 35px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow-y: auto;
-            max-height: 90vh;
-        }
-
-        .modal-info h2 {
-            font-size: 26px;
-            margin-bottom: 5px;
-            line-height: 1.3;
-        }
-
-        .modal-features {
-            margin: 20px 0;
-            list-style: none;
-            font-size: 14px;
-        }
-
-        .modal-features li {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .modal-requisitos {
-            background-color: var(--bg-light);
-            padding: 20px;
-            border-radius: 4px;
-            margin-bottom: 25px;
-            font-size: 13px;
-            border-left: 4px solid var(--accent);
-        }
-
-        .modal-requisitos h4 {
-            margin-bottom: 6px;
-            font-size: 14px;
-            font-family: var(--font-body);
-            font-weight: 600;
-        }
-
-        .modal-actions {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 12px;
-        }
-
-        /* Clase auxiliar para congelar la web de fondo */
-        body.modal-open {
-            overflow: hidden;
-        }
+        .modal-gallery img { width: 85px; height: 60px; object-fit: cover; border-radius: 4px; cursor: pointer; flex-shrink: 0; }
+        .modal-info { padding: 35px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+        .modal-info h2 { font-size: 24px; margin-bottom: 5px; line-height: 1.3; }
+        .modal-features { margin: 15px 0; list-style: none; font-size: 14px; }
+        .modal-features li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; font-weight: 500; }
+        .modal-requisitos { background-color: var(--bg-light); padding: 15px; border-radius: 4px; margin-bottom: 20px; font-size: 13px; border-left: 4px solid var(--accent); }
+        .modal-requisitos h4 { margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+        .modal-actions { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+        body.modal-open { overflow: hidden; }
 
         /* --- BOTÓN WHATSAPP FLOTANTE --- */
         .whatsapp-float {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 65px;
-            height: 65px;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
             background-color: var(--whatsapp);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
             z-index: 999;
-            transition: all 0.3s;
         }
+        .whatsapp-float svg { width: 28px; fill: white; }
 
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            background-color: #16a34a;
-        }
-
-        .whatsapp-float svg {
-            width: 32px;
-            fill: white;
-        }
-
-        /* --- RESPONSIVE PARA EL MODAL EN CELULARES --- */
+        /* --- 📱 AJUSTES MÓVILES EXTREMOS (ANTI-ZOOM Y PANTALLA COMPLETA) --- */
         @media (max-width: 992px) {
+            .filter-section { margin-top: -20px; }
+            .filter-grid { grid-template-columns: 1fr; gap: 12px; }
+            
+            .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+            .contact-form form { padding: 20px; }
+
+            .modal-overlay { padding: 0px !important; }
             .modal-box {
                 grid-template-columns: 1fr;
-                max-height: 92vh;
+                width: 100vw !important;
+                height: 100vh !important;
+                max-height: 100vh !important;
+                border-radius: 0px !important;
+                display: flex;
+                flex-direction: column;
                 overflow-y: auto;
-                overflow-x: hidden; /* 🔒 BLOQUEA POR COMPLETO EL DESLIZAMIENTO DE LADO O REBOTE */
             }
-            
-            .modal-visuals {
-                height: auto;
-                max-height: none;
-            }
-
-            .modal-video-container {
-                min-height: 380px;
-                height: 380px;
-            }
-
-            .modal-info {
-                padding: 25px 20px;
-                max-height: none;
-                overflow-y: visible;
-            }
-
-            .modal-actions {
-                grid-template-columns: 1fr;
-            }
+            .modal-video-container { max-height: 50vh; }
+            .modal-info { padding: 25px 20px; overflow-y: visible; flex-grow: 1; }
+            .modal-actions { grid-template-columns: 1fr; }
+            .modal-close { top: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); }
         }
 
         @media (max-width: 768px) {
-            header .container {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            nav ul {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+            header .container { flex-direction: column; gap: 15px; text-align: center; }
+            nav ul { gap: 12px; flex-wrap: wrap; justify-content: center; }
         }
     </style>
 </head>
 
 <body>
 
-    <a href="https://wa.me/56996849297" class="whatsapp-float" target="_blank"
-        aria-label="Contacto directo por WhatsApp">
-        <svg viewBox="0 0 448 512">
-            <path
-                d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
-        </svg>
+    <a href="https://wa.me/56996849297" class="whatsapp-float" target="_blank" aria-label="Contacto directo por WhatsApp">
+        <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" /></svg>
     </a>
 
     <header>
@@ -1015,8 +593,7 @@
             <div class="filter-grid">
                 <div class="filter-group">
                     <label>Buscar por Palabra Clave</label>
-                    <input type="text" id="filter-search" placeholder="Ej: Franklin, Metro, Loft..."
-                        onkeyup="filtrarPropiedades()">
+                    <input type="text" id="filter-search" placeholder="Ej: Franklin, Metro, Loft..." onkeyup="filtrarPropiedades()">
                 </div>
                 <div class="filter-group">
                     <label>Comuna</label>
@@ -1050,22 +627,19 @@
         <div class="container">
             <div class="features-grid">
                 <div class="feature-card">
-                    <span class="feature-icon">✨</span>
+                    <div class="feature-icon">✨</div>
                     <h3>Recorridos 100% Reales</h3>
-                    <p>Olvídate de las fotos engañosas. Cada propiedad cuenta con un video detallado para que conozcas
-                        tu próximo hogar tal y como es.</p>
+                    <p>Olvídate de las fotos engañosas. Cada propiedad cuenta con un video detallado para que conozcas tu próximo hogar tal y como es.</p>
                 </div>
                 <div class="feature-card">
-                    <span class="feature-icon">💼</span>
+                    <div class="feature-icon">💼</div>
                     <h3>Tramitación Ejecutiva</h3>
-                    <p>Modelos de postulación optimizados y comunicación directa con Erika para resolver aprobaciones de
-                        forma ágil.</p>
+                    <p>Modelos de postulación optimizados y comunicación directa con Erika para resolver aprobaciones de forma ágil.</p>
                 </div>
                 <div class="feature-card">
-                    <span class="feature-icon">⚖️</span>
-                    <h3>Seguridad y Respaldo</h3>
-                    <p>Contratos redactados bajo estrictos estándares legales vigentes, protegiendo tanto tus derechos
-                        como tus garantías.</p>
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Security & Respaldo</h3>
+                    <p>Contratos redactados bajo estrictos estándares legales vigentes, protegiendo tanto tus derechos como tus garantías.</p>
                 </div>
             </div>
         </div>
@@ -1075,19 +649,16 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Portafolio de Arriendos</h2>
-                <p class="section-subtitle">Explore nuestras plazas residenciales disponibles. Acceda al material
-                    audiovisual exclusivo.</p>
+                <p class="section-subtitle">Explore nuestras plazas residenciales disponibles. Acceda al material audiovisual exclusivo.</p>
             </div>
 
             <div class="property-grid" id="grid-propiedades">
 
-                <div class="property-card" data-comuna="santiago centro" data-precio="255000" data-dormitorios="1"
-                    data-keywords="studio moderno franklin santiago centro loft ambiente">
+                <div class="property-card" data-comuna="santiago centro" data-precio="255000" data-dormitorios="1" data-keywords="studio moderno franklin santiago centro loft ambiente">
                     <div class="property-media">
                         <span class="badge-status">Disponible</span>
                         <span class="badge-video">🎬 Video Recorrido Activo</span>
-                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80"
-                            alt="Studio Moderno - Franklin" class="property-img">
+                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80" alt="Studio Moderno - Franklin" class="property-img">
                     </div>
                     <div class="property-content">
                         <h3 class="property-title">Studio Moderno - Franklin</h3>
@@ -1098,23 +669,19 @@
                             <span>📐 28 m² approx</span>
                         </div>
                         <div class="property-price-box">
-                            <span class="property-price">$255.000 <span
-                                    style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
+                            <span class="property-price">$255.000 <span style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
                             <span class="property-ggcc">GG.CC. Base:<br><strong>$40.000 approx.</strong></span>
                         </div>
                         <div class="tag-promo">🎉 Promoción: Comisión $0 los primeros 2 meses</div>
-                        <button class="btn btn-accent" onclick="openPropertyModal('franklin')">Ver Ficha Técnico &
-                            Video</button>
+                        <button class="btn btn-accent" onclick="openPropertyModal('franklin')">Ver Ficha Técnica & Video</button>
                     </div>
                 </div>
 
-                <div class="property-card" data-comuna="independencia" data-precio="299000" data-dormitorios="2"
-                    data-keywords="departamento familiar independencia metro familiar conectividad">
+                <div class="property-card" data-comuna="independencia" data-precio="299000" data-dormitorios="2" data-keywords="departamento familiar independencia metro familiar conectividad">
                     <div class="property-media">
                         <span class="badge-status">Disponible</span>
                         <span class="badge-video">🎬 Video Recorrido Activo</span>
-                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80"
-                            alt="Depto Familiar - Independencia" class="property-img">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="Depto Familiar - Independencia" class="property-img">
                     </div>
                     <div class="property-content">
                         <h3 class="property-title">Departamento Familiar - Independencia</h3>
@@ -1125,24 +692,19 @@
                             <span>📐 45 m² approx</span>
                         </div>
                         <div class="property-price-box">
-                            <span class="property-price">$299.000 <span
-                                    style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
+                            <span class="property-price">$299.000 <span style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
                             <span class="property-ggcc">GG.CC. Base:<br><strong>$55.000 approx.</strong></span>
                         </div>
                         <div class="tag-promo">🚇 Conectividad: A pasos de Red Metropolitana de Metro</div>
-                        <button class="btn btn-accent" onclick="openPropertyModal('independencia')">Ver Ficha Técnica &
-                            Video</button>
+                        <button class="btn btn-accent" onclick="openPropertyModal('independencia')">Ver Ficha Técnica & Video</button>
                     </div>
                 </div>
 
-                <div class="property-card" data-comuna="estación central" data-precio="304000"
-                    data-dormitorios="1 Dormitorio"
-                    data-keywords="depto-metro-ecuador ecuador amengual estacion central depto moderno luminoso oferta comision cero estación central">
+                <div class="property-card" data-comuna="estación central" data-precio="304000" data-dormitorios="1" data-keywords="depto-metro-ecuador ecuador amengual estacion central depto moderno luminoso oferta comision cero estación central">
                     <div class="property-media">
                         <span class="badge-status">Disponible</span>
                         <span class="badge-video">🎬 Video Recorrido Activo</span>
-                        <img src="img/depto-metro-ecuador.jpg" alt="Depto Urbano & Conectividad – Metro Ecuador"
-                            class="property-img">
+                        <img src="img/depto-metro-ecuador.jpg" alt="Depto Urbano & Conectividad – Metro Ecuador" class="property-img">
                     </div>
                     <div class="property-content">
                         <h3 class="property-title">Depto Urbano & Conectividad – Metro Ecuador</h3>
@@ -1153,14 +715,11 @@
                             <span>📐 36 m² approx</span>
                         </div>
                         <div class="property-price-box">
-                            <span class="property-price">$304.000 <span
-                                    style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
+                            <span class="property-price">$304.000 <span style="font-size: 13px; font-weight: normal; color: var(--text-light);">/mes</span></span>
                             <span class="property-ggcc">GG.CC. Base:<br><strong>$70.000 fijo</strong></span>
                         </div>
-                        <div class="tag-promo">🎉 SÚPER OFERTA: Paga solo $152.000 los primeros 2 meses + Sin Comisión
-                        </div>
-                        <button class="btn btn-accent" onclick="openPropertyModal('depto-metro-ecuador')">Ver Ficha
-                            Técnica & Video</button>
+                        <div class="tag-promo">🎉 SÚPER OFERTA: Paga solo $152.000 los primeros 2 meses + Sin Comisión</div>
+                        <button class="btn btn-accent" onclick="openPropertyModal('depto-metro-ecuador')">Ver Ficha Técnica & Video</button>
                     </div>
                 </div>
 
@@ -1176,8 +735,7 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">El Camino a tu Nuevo Hogar</h2>
-                <p class="section-subtitle">Un ecosistema diseñado para postular sin pérdidas de tiempo ni burocracia.
-                </p>
+                <p class="section-subtitle">Un eslabón diseñado para postular sin pérdidas de tiempo ni burocracia.</p>
             </div>
             <div class="steps-grid">
                 <div class="step-card">
@@ -1207,10 +765,8 @@
     <section id="tiktok-cta">
         <div class="container">
             <h2>Avances Exclusivos en Nuestras Plataformas</h2>
-            <p>Siga nuestro canal corporativo en TikTok para enterarse de los nuevos ingresos antes de que se publiquen
-                masivamente.</p>
-            <a href="https://www.tiktok.com/@ErikaMoralesArriendos" target="_blank" class="btn"
-                style="background-color: transparent; border: 2px solid var(--accent); color: var(--accent);">
+            <p>Siga nuestro canal corporativo en TikTok para enterarse de los nuevos ingresos antes de que se publiquen masivamente.</p>
+            <a href="https://www.tiktok.com/@ErikaMoralesArriendos" target="_blank" class="btn" style="background-color: transparent; border: 2px solid var(--accent); color: var(--accent);">
                 Seguir en TikTok (@ErikaMoralesArriendos)
             </a>
         </div>
@@ -1224,14 +780,11 @@
             <div class="faq-wrapper">
                 <div class="faq-item">
                     <div class="faq-trigger">¿Cuáles son los requisitos obligatorios para calificar al arriendo?</div>
-                    <div class="faq-content">El perfil estándar requiere: Cédula vigente, últimas 3 liquidaciones de
-                        sueldo, certificado de cotizaciones de AFP y reporte consolidado Dicom Platinum 360 actualizado.
-                    </div>
+                    <div class="faq-content">El perfil estándar requiere: Cédula vigente, últimas 3 liquidaciones de sueldo, certificado de cotizaciones de AFP y reporte consolidado Dicom Platinum 360 actualizado.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-trigger">¿Se puede postular complementando rentas?</div>
-                    <div class="faq-content">Sí, para propiedades de tipología familiar se permite complementar rentas
-                        entre las personas que cohabitarán el inmueble, cumpliendo el resguardo documental.</div>
+                    <div class="faq-content">Sí, para propiedades de tipología familiar se permite complementar rentas entre las personas que cohabitarán el inmueble, cumpliendo el resguardo documental.</div>
                 </div>
             </div>
         </div>
@@ -1242,8 +795,7 @@
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3>¿Busca un requerimiento especial?</h3>
-                    <p>Si posee dudas particulares sobre las coberturas o requiere asistencia, contáctenos de manera
-                        formal.</p>
+                    <p>Si posee dudas particulares sobre las coberturas o requiere asistencia, contáctenos de manera formal.</p>
                     <div class="info-item"><strong>Línea Directa Corporativa</strong>+56 9 96849297</div>
                     <div class="info-item"><strong>Horario Profesional</strong>Lunes a Viernes: 09:00 a 19:00 hrs.</div>
                 </div>
@@ -1251,8 +803,7 @@
                     <form id="formularioGeneral">
                         <input type="text" id="formNombre" placeholder="Nombre Completo" required>
                         <input type="email" id="formEmail" placeholder="Correo Electrónico de Contacto" required>
-                        <textarea id="formMensaje" placeholder="Detalle su requerimiento corporativo..." rows="4"
-                            required></textarea>
+                        <textarea id="formMensaje" placeholder="Detalle su requerimiento corporativo..." rows="4" required></textarea>
                         <button type="submit" class="btn btn-accent">Enviar Solicitud a WhatsApp</button>
                     </form>
                 </div>
@@ -1268,8 +819,6 @@
                 <div class="modal-video-container">
                     <iframe id="modalVideo" src="" allowfullscreen></iframe>
                 </div>
-                
-                <!-- 📸 Aquí se inyectan las miniaturas de las fotos extras -->
                 <div id="modalGallery" class="modal-gallery"></div>
             </div>
 
@@ -1277,8 +826,7 @@
                 <div>
                     <h2 id="modalTitle">Cargando...</h2>
                     <ul class="modal-features" id="modalFeatures">
-                        <!-- Se llena vía JS -->
-                    </ul>
+                        </ul>
                     <div class="modal-requisitos">
                         <h4>Protocolo de Postulación Premium</h4>
                         <p>Para agendar una visita o avanzar con el arriendo, requerimos el envío previo de sus antecedentes financieros para evaluación de riesgo crediticio.</p>
@@ -1293,8 +841,7 @@
         </div>
     </section>
 
-    <footer
-        style="background-color: #060b18; color: #64748b; padding: 35px 20px; text-align: center; border-top: 1px solid #1e293b; font-size: 13px;">
+    <footer style="background-color: #060b18; color: #64748b; padding: 35px 20px; text-align: center; border-top: 1px solid #1e293b; font-size: 13px;">
         <p>&copy; 2026 Erika Morales | Gestión Inmobiliaria Premium. Todos los derechos reservados.</p>
     </footer>
 
@@ -1347,7 +894,6 @@
 
         let currentActivePropertyId = "";
 
-        // Motor de Búsqueda y Filtrado
         function filtrarPropiedades() {
             const queryText = document.getElementById('filter-search').value.toLowerCase().trim();
             const comunaSel = document.getElementById('filter-comuna').value;
@@ -1377,18 +923,15 @@
             document.getElementById('no-results-msg').style.display = (visibles === 0) ? 'block' : 'none';
         }
 
-        // Acciones del Modal
         function openPropertyModal(id) {
             const prop = propiedadesInfo[id];
             if (!prop) return;
 
             currentActivePropertyId = id;
 
-            // 1. Cargar título y video de TikTok
             document.getElementById('modalTitle').innerText = prop.title;
             document.getElementById('modalVideo').src = prop.videoUrl;
 
-            // 2. Limpiar y renderizar las características con sus emojis intactos
             const featuresList = document.getElementById('modalFeatures');
             featuresList.innerHTML = '';
             prop.features.forEach(f => {
@@ -1397,7 +940,6 @@
                 featuresList.appendChild(li);
             });
 
-            // 3. 📸 Cargar la galería con las fotos 2, 3, etc.
             const galleryContainer = document.getElementById('modalGallery');
             galleryContainer.innerHTML = ''; 
 
@@ -1414,20 +956,18 @@
                 galleryContainer.style.display = 'none'; 
             }
 
-            // 4. Configurar botón de WhatsApp
             document.getElementById('modalWaBtn').onclick = function () {
                 window.open(`https://wa.me/56996849297?text=${encodeURIComponent(prop.waMessage)}`, '_blank');
             };
 
-            // 5. Activar modal y congelar el fondo de la página
             document.getElementById('propertyModal').classList.add('active');
             document.body.classList.add('modal-open');
         }
 
         function closePropertyModal() {
             document.getElementById('propertyModal').classList.remove('active');
-            document.getElementById('modalVideo').src = ''; // Apaga el video
-            document.body.classList.remove('modal-open'); // Libera el scroll trasero
+            document.getElementById('modalVideo').src = ''; 
+            document.body.classList.remove('modal-open'); 
             currentActivePropertyId = "";
         }
 
@@ -1435,7 +975,7 @@
             if (!currentActivePropertyId) return;
             const pName = propiedadesInfo[currentActivePropertyId].title;
             const currentUrl = window.location.href.split('#')[0];
-            const textToCopy = `¡Mira este arriendo que encontré en la web de Erika Morales!\n🏡 ${pName}\n🔗 Revísalo aquí: ${currentUrl}`;
+            const textToCopy = `¡Mira este arriendo que encontré en la web de Erika Morales!\\n🏡 ${pName}\\n🔗 Revísalo aquí: ${currentUrl}`;
 
             navigator.clipboard.writeText(textToCopy).then(() => {
                 const shareBtn = document.getElementById('modalShareBtn');
@@ -1445,20 +985,15 @@
         }
 
         window.onclick = function (event) { if (event.target == document.getElementById('propertyModal')) { closePropertyModal(); } }
-
-        // Acordeón FAQ
         document.querySelectorAll('.faq-trigger').forEach(item => { item.addEventListener('click', () => item.parentElement.classList.toggle('active')); });
 
-        // Formulario General
         document.getElementById('formularioGeneral').addEventListener('submit', function (event) {
             event.preventDefault();
             const nombre = document.getElementById('formNombre').value;
             const email = document.getElementById('formEmail').value;
             const mensaje = document.getElementById('formMensaje').value;
 
-            const textoEstructurado = `🚨 *NUEVA CONSULTA DESDE LA WEB* 🚨\n\n👤 *Nombre:* ${nombre}
-📧 *Email:* ${email}\n\n💬 *Mensaje:*
-"${mensaje}"`;
+            const textoEstructurado = `🚨 *NUEVA CONSULTA DESDE LA WEB* 🚨\\n\\n👤 *Nombre:* ${nombre}\n📧 *Email:* ${email}\\n\\n💬 *Mensaje:*\n"${mensaje}"`;
             window.open(`https://wa.me/56996849297?text=${encodeURIComponent(textoEstructurado)}`, '_blank');
         });
     </script>
